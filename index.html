@@ -3,47 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Firdus Prime Residence — CRM и Генератор КП</title>
+<title>Firdus Prime Residence — CRM</title>
 <script src="https://cloudflare.com"></script>
 <style>
   :root { --navy: #182538; --gold: #B8934A; --bg: #f1f5f9; }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing: border-box; font-family: -apple-system, sans-serif; }
   body { margin: 0; background: var(--bg); color: var(--navy); padding: 16px; }
   .wrap { max-width: 1220px; margin: 0 auto; }
-  .header { background: var(--navy); color: #fff; padding: 20px 24px; border-radius: 12px; border-bottom: 4px solid var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
-  .header-left { display: flex; align-items: center; gap: 16px; }
-  .header-logo { width: 58px; height: 58px; border-radius: 50%; background: #fff; object-fit: contain; }
+  .header { background: var(--navy); color: #fff; padding: 20px 24px; border-radius: 12px; border-bottom: 4px solid var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
   .header h1 { margin: 0; font-size: 20px; }
   .header small { color: var(--gold); font-size: 13px; }
   .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
-  .kpi-card { background: #fff; padding: 16px 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
-  .kpi-card:hover { border-color: var(--gold); }
-  .kpi-title { font-size: 12.5px; color: #64748b; font-weight: 600; text-transform: uppercase; }
-  .kpi-num { font-size: 26px; font-weight: 800; margin: 4px 0; }
-  .kpi-sub { font-size: 12px; color: #475569; }
+  .kpi { background: #fff; padding: 16px 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; border-left: 5px solid var(--navy); }
+  .kpi.free { border-left-color: #16a34a; background: #f0fdf4; }
+  .kpi.res { border-left-color: #d97706; background: #fffbeb; }
+  .kpi b { font-size: 26px; display: block; margin-top: 4px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
   .card { background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
   .card h3 { margin: 0 0 12px 0; font-size: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-  input, select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
-  .btn { background: var(--gold); color: #fff; border: none; padding: 9px 15px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-block; }
-  .btn-navy { background: var(--navy); color: #fff; border: none; padding: 9px 15px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-block; }
-  .btn-sync { background: #15803d; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13.5px; }
+  input, select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+  .btn { background: var(--gold); color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-block; }
+  .btn-navy { background: var(--navy); color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-block; }
   table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
   th, td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
   th { background: #f8fafc; color: #475569; }
   .st-free { background: #dcfce7; color: #166534; font-weight: 600; }
   .st-res { background: #fef3c7; color: #92400e; font-weight: 600; }
   .st-sold { background: #fee2e2; color: #991b1b; font-weight: 600; }
+  .rub-cell { color: #15803d; font-weight: 700; font-size: 14px; }
   .add-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 14px; }
   #login-screen { position: fixed; inset: 0; background: var(--navy); display: flex; justify-content: center; align-items: center; z-index: 999; }
   .login-box { background: #fff; padding: 28px; border-radius: 12px; width: 310px; text-align: center; }
   #pdf-wrapper { position: fixed; left: -9999px; top: 0; }
   .pdf-page { width: 794px; min-height: 1120px; background: #fff; color: #182538; font-family: Arial, sans-serif; position: relative; }
-  .pdf-head { background: #182538; color: #fff; padding: 28px 36px; border-bottom: 5px solid #B8934A; display: flex; align-items: center; gap: 20px; }
-  .pdf-head img { width: 88px; height: 88px; object-fit: contain; border-radius: 50%; background: #fff; }
-  .pdf-body { padding: 30px 36px; }
-  .pdf-box { background: #f6f7f9; border-radius: 10px; padding: 18px 22px; margin-bottom: 20px; }
-  .pdf-price-box { border: 2px solid #B8934A; border-radius: 10px; padding: 18px 22px; margin-bottom: 20px; }
+  .pdf-head { background: #182538; color: #fff; padding: 26px 36px; border-bottom: 5px solid #B8934A; display: flex; align-items: center; gap: 20px; }
+  .pdf-head img { width: 88px; height: 88px; object-fit: contain; border-radius: 50%; background: #fff; padding: 2px; }
+  .pdf-body { padding: 28px 36px; }
+  .pdf-box { background: #f6f7f9; border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+  .pdf-price-box { border: 2px solid #B8934A; border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
   .pdf-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
   .pdf-foot { background: #182538; color: #fff; padding: 16px 36px; position: absolute; bottom: 0; width: 100%; font-size: 12px; }
 </style>
@@ -59,40 +56,65 @@
 
 <div class="wrap">
   <div class="header">
-    <div class="header-left">
-      <img id="top-logo" class="header-logo" alt="Firdus">
-      <div>
-        <h1>FIRDUS PRIME RESIDENCE</h1>
-        <small>Официальный представитель в РФ • Рассрочка 20 / 80 на 24 месяца (0%)</small>
-      </div>
+    <div>
+      <h1>FIRDUS PRIME RESIDENCE</h1>
+      <small>Официальный представитель в РФ • Рассрочка 20-80 на 24 мес. (0%)</small>
     </div>
     <div>
-      <button class="btn-sync" onclick="syncAll()">Обновить курс и сайт сейчас</button>
+      <button class="btn" id="sync-btn" onclick="syncAll()">Обновить курс Ameriabank и сайт</button>
     </div>
   </div>
 
-  <div class="kpi-row" id="kpi-bar"></div>
+  <div id="sync-msg" style="display:none;background:#dcfce7;color:#166534;padding:10px 16px;border-radius:8px;margin-top:12px;font-size:13px;font-weight:600"></div>
+
+  <div class="kpi-row">
+    <div class="kpi free" onclick="quickFilter('Свободна')">
+      <span>Свободные квартиры (фильтр)</span>
+      <b id="kpi-free-cnt">0 шт.</b>
+      <small id="kpi-free-list" style="color:#166534"></small>
+    </div>
+    <div class="kpi res" onclick="quickFilter('Резерв')">
+      <span>Квартиры в резерве (фильтр)</span>
+      <b id="kpi-res-cnt">0 шт.</b>
+      <small id="kpi-res-list" style="color:#92400e"></small>
+    </div>
+    <div class="kpi" onclick="quickFilter('ALL')">
+      <span>Всего в базе (показать все)</span>
+      <b id="kpi-all-cnt">0 шт.</b>
+      <small id="kpi-sold-cnt" style="color:#64748b"></small>
+    </div>
+  </div>
 
   <div class="grid">
     <div class="card">
       <h3>1. Курс Ameriabank (USD - AMD - RUB)</h3>
-      <input type="number" step="0.01" id="usd-buy" style="width:95px" onchange="saveRates()"> USD купля &nbsp;
-      <input type="number" step="0.01" id="rub-sell" style="width:95px" onchange="saveRates()"> RUB продажа &nbsp;
-      <a href="https://ameriabank.am" target="_blank" class="btn-navy">Сайт банка</a>
-      <div style="font-size:12px;color:#64748b;margin-top:8px" id="cross-rate-info"></div>
+      <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+        <label style="font-size:12px">USD купля (AMD):<br><input type="number" step="0.01" id="usd-buy" style="width:105px" onchange="saveRates()"></label>
+        <label style="font-size:12px">RUB продажа (AMD):<br><input type="number" step="0.01" id="rub-sell" style="width:105px" onchange="saveRates()"></label>
+        <a href="https://ameriabank.am" target="_blank" class="btn-navy">Открыть банк</a>
+      </div>
+      <div style="font-size:12px;color:#475569;margin-top:10px;font-weight:600" id="cross-rate-info"></div>
     </div>
+
     <div class="card">
-      <h3>2. Логотип в PDF и синхронизация</h3>
-      <div style="font-size:12.5px;color:#15803d;font-weight:600;margin-bottom:8px" id="logo-status">Официальный логотип вшит в систему</div>
-      <div style="font-size:12px;color:#475569;margin-bottom:10px" id="sync-status">Готово к обновлению данных с firdusresidence.am</div>
-      <button class="btn-navy" onclick="exportBackup()">Скачать базу (JSON)</button>
-      <a href="https://firdusresidence.am" target="_blank" class="btn">Открыть сайт ЖК</a>
+      <h3>2. Логотип PDF и база застройщика</h3>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <img id="logo-preview" src="logo.png" style="width:44px;height:44px;border-radius:50%;border:1px solid #cbd5e1;object-fit:contain" onerror="this.style.display='none'">
+        <div>
+          <span id="logo-status" style="font-size:12.5px;color:#15803d;font-weight:600">Логотип подключен (logo.png)</span><br>
+          <input type="file" id="logo-file" accept="image/*" onchange="uploadLogo(event)" style="width:200px;font-size:11px;margin-top:4px">
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-navy" onclick="exportBackup()">Скачать базу (JSON)</button>
+        <a href="https://firdusresidence.am" target="_blank" class="btn">Сайт Firdus</a>
+      </div>
     </div>
   </div>
 
   <div class="card" style="margin-top:16px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <h3 style="margin:0;border:none">Квартиры (LOT 10, LOT 11, LOT 14A) — расчёт в рублях по курсу Ameriabank</h3>
+      <h3 style="margin:0;border:none">Квартиры (LOT 10, LOT 11, LOT 14A) и расчёт в рублях</h3>
       <div>
         <select id="filter-lot" onchange="renderTable()">
           <option value="ALL">Все корпуса</option>
@@ -102,36 +124,52 @@
         </select>
         <select id="filter-status" onchange="renderTable()">
           <option value="ALL">Все статусы</option>
-          <option value="Свободна">Только свободные</option>
-          <option value="Резерв">Только в резерве</option>
-          <option value="Продана">Проданные</option>
+          <option value="Свободна">Только Свободные</option>
+          <option value="Резерв">Только В резерве</option>
+          <option value="Продана">Только Проданные</option>
         </select>
       </div>
     </div>
+
     <div style="overflow-x:auto">
       <table>
         <thead>
           <tr>
             <th>Корпус</th><th>№ кв.</th><th>Комн.</th><th>Этаж</th><th>Площадь</th>
-            <th>Цена сайта (USD)</th><th>Цена в рублях (RUB)</th><th>ПВ 20%</th><th>Платёж 24м</th><th>Статус</th><th>Персональное КП</th><th></th>
+            <th>Цена USD</th><th>Цена в рублях (Ameriabank)</th><th>ПВ 20% (RUB)</th><th>Платёж 24м (RUB)</th><th>Статус</th><th>Персональное КП</th><th></th>
           </tr>
         </thead>
         <tbody id="units-body"></tbody>
       </table>
     </div>
+
     <div class="add-grid">
       <input id="new-lot" placeholder="LOT 14A">
-      <input id="new-code" placeholder="№ кв (C-401)">
-      <input id="new-rooms" type="number" placeholder="Комнат">
+      <input id="new-code" placeholder="№ кв">
+      <input id="new-rooms" type="number" placeholder="Комн">
       <input id="new-floor" type="number" placeholder="Этаж">
       <input id="new-area" type="number" step="0.1" placeholder="Площадь м2">
       <input id="new-price" type="number" placeholder="Цена USD">
-      <button class="btn" onclick="addUnit()">+ Добавить квартиру</button>
+      <button class="btn" onclick="addUnit()">+ Добавить</button>
     </div>
   </div>
 </div>
 
-<div id="pdf-wrapper"><div id="pdf-content" class="pdf-page"></div></div>
-<script src="app.js"></script>
-</body>
-</html>
+<div id="pdf-wrapper">
+  <div id="pdf-content" class="pdf-page">
+    <div class="pdf-head">
+      <img id="pdf-logo-img" src="logo.png" crossorigin="anonymous">
+      <div>
+        <div style="font-size:22px;font-weight:bold">FIRDUS PRIME RESIDENCE</div>
+        <div style="color:#B8934A;font-size:12px;font-weight:bold;margin-top:4px">ОФИЦИАЛЬНЫЙ ПРЕДСТАВИТЕЛЬ В РОССИИ | КОМИССИЯ 0%</div>
+        <div id="pdf-date" style="color:#cbd5e1;font-size:11px;margin-top:6px"></div>
+      </div>
+    </div>
+    <div class="pdf-body">
+      <h2 id="pdf-title" style="margin-top:0;font-size:18px"></h2>
+      <div class="pdf-box">
+        <div id="pdf-unit-main" style="font-size:15px;font-weight:bold;margin-bottom:6px"></div>
+        <div id="pdf-unit-sub" style="color:#475569;font-size:13px"></div>
+      </div>
+      <h3 style="font-size:15px">1. Стоимость объекта</h3>
+      <div class="pdf-price-box">
